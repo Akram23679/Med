@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Meds | The Sanctuary</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="header-brand">
+    <div class="avatar">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPp33Ha3D-XeTq9OiceFKMKEqorSZQ4sAPf2Gpethh6LPRWnyBhG3keJhRcYO_T5IcbfCQ_u7IfKfdEd2-uult8VjwZ_GoGYha9SQyBnM7_kEdnX6ip4s0cLOZ77-TR2ZumfPUVlehIGci_H94NSuKdqgMMQJW_lqpIdAHkOZ0FnKud88XeQoWZjiHl8q9ZCEuQQYvF2Beljvfzu9n-_JDpT_-LW6nJ8kh4v_KHLCANKkTlYFp4xmUuePDzQXWwkSPg3WPn32QcRlu" alt="Profile"/>
+    </div>
+    <span class="brand-name">The Sanctuary</span>
+  </div>
+  <button class="notif-btn" aria-label="Notifications">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+    </svg>
+  </button>
+</header>
+
+<main>
+  <div class="hero">
+    <h1 class="hero-title">My Apothecary</h1>
+    <p class="hero-sub">Manage your restorative regimen with intention.</p>
+  </div>
+
+  <div class="page-grid">
+    <div>
+      <div class="section-head">
+        <h2 class="section-title-italic">Active Medications</h2>
+        <span class="section-count" id="medCount">4 items tracked</span>
+      </div>
+
+      <div class="med-grid" id="medGrid">
+
+        <div class="med-card">
+          <div class="card-top">
+            <div class="med-icon-wrap">
+              <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 20H4a2 2 0 0 1-2-2V5c0-1.1.9-2 2-2h3.93a2 2 0 0 1 1.66.9l.82 1.2a2 2 0 0 0 1.66.9H20a2 2 0 0 1 2 2v3"/><circle cx="18" cy="18" r="3"/><path d="m22 22-1.5-1.5"/></svg>
+            </div>
+            <span class="freq-badge freq-daily">Daily</span>
+          </div>
+          <div>
+            <div class="med-name">Aspirin</div>
+            <div class="med-purpose">Cardiovascular protection</div>
+            <div class="card-meta">
+              <div class="meta-item"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8" width="13" height="13"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>100mg · 1 tablet</div>
+              <div class="meta-item"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8" width="13" height="13"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>With breakfast</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="med-card">
+          <div class="card-top">
+            <div class="med-icon-wrap">
+              <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+            </div>
+            <span class="freq-badge freq-daily">Daily</span>
+          </div>
+          <div>
+            <div class="med-name">Vitamin D3</div>
+            <div class="med-purpose">Bone & immune support</div>
+            <div class="card-meta">
+              <div class="meta-item"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8" width="13" height="13"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>1000 IU · 1 capsule</div>
+              <div class="meta-item"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8" width="13" height="13"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Morning</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="med-card">
+          <div class="card-top">
+            <div class="med-icon-wrap">
+              <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            </div>
+            <span class="freq-badge freq-daily">Daily</span>
+          </div>
+          <div>
+            <div class="med-name">Metformin</div>
+            <div class="med-purpose">Blood sugar management</div>
+            <div class="card-meta">
+              <div class="meta-item"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8" width="13" height="13"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>500mg · 1 tablet</div>
+              <div class="meta-item"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8" width="13" height="13"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>With lunch</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="med-card wide">
+          <div class="med-icon-wrap dark">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          </div>
+          <div class="card-body">
+            <div class="med-name">Magnesium Glycinate</div>
+            <div class="med-purpose">Muscle relaxation & sleep support</div>
+            <div class="card-meta">
+              <div class="meta-item"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8" width="13" height="13"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>200mg · 2 capsules</div>
+              <div class="meta-item"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8" width="13" height="13"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Before sleep</div>
+            </div>
+          </div>
+          <span class="freq-badge freq-evening">Evening</span>
+        </div>
+
+      </div>
+
+      <div class="recent-section">
+        <div class="section-head">
+          <h2 class="section-title-italic">Recently Added</h2>
+        </div>
+        <div class="recent-list">
+          <div class="recent-item">
+            <div class="recent-icon">
+              <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13c0-3.87 3.13-7 7-7 3.31 0 6 2.58 6.32 5.83C20.57 11.17 22 8.79 22 6c0 0-4.68 0-7 3-1.02 1.35-1.5 2.93-1 4z"/><path d="M4.93 19.07A9 9 0 0 1 13 11l2 2"/></svg>
+            </div>
+            <div class="recent-info">
+              <div class="recent-name">Ashwagandha Extract</div>
+              <div class="recent-meta">Stress support · Added 3 days ago</div>
+            </div>
+            <button class="more-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="19" r="1" fill="currentColor"/></svg></button>
+          </div>
+          <div class="recent-item">
+            <div class="recent-icon">
+              <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+            <div class="recent-info">
+              <div class="recent-name">Magnesium Glycinate</div>
+              <div class="recent-meta">Muscle recovery · 1 week ago</div>
+            </div>
+            <button class="more-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="19" r="1" fill="currentColor"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="sidebar">
+      <div class="reminder-card">
+        <div class="reminder-title">Reminders</div>
+        <div class="reminder-sub">Your evening restoration begins in 2 hours.</div>
+        <div class="reminder-items">
+          <div class="reminder-item">
+            <div class="reminder-dot"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+            <div class="reminder-info">
+              <div class="rname">Evening Dosage</div>
+              <div class="rtime">8:00 PM · 2 medications</div>
+            </div>
+          </div>
+          <div class="reminder-item dim">
+            <div class="reminder-dot"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+            <div class="reminder-info">
+              <div class="rname">Refill: Aspirin</div>
+              <div class="rtime">5 doses remaining</div>
+            </div>
+          </div>
+        </div>
+        <button class="btn-calendar">View Calendar</button>
+      </div>
+      <div class="editorial-card">
+        <img class="editorial-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFrQukrRc35fPHc8F1U2emTB_mmTqjtatEiQ6_3yDytlZyFnxDNvKPccZZwuWbhCmXRtf_XSm6pFLLATdMGCfhL3hfpfe_CVz14d1hVAoV_oBZp0g_PIaVHwiIZ9Ro8Q4B80WuPQmvge1_XoAnDG1J6jLes-pT9QM5PQh1nAFz2Q3QXDFGbAAu-UqCieYopAn6lvF3o0_YeIXW6iifrbYva0P6BKo7WIuBXkcPFHeShMJ4nEST0xBwJuH9h_K9nf_Ef-NZ1p5jKVwA" alt="Supplements"/>
+        <div class="editorial-body">
+          <div class="editorial-heading">A Gentle Reminder</div>
+          <p class="editorial-text">Consistency is the bridge between clinical intent and restorative health. Pair your medication with a moment of mindfulness each day.</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<button class="fab" id="fabBtn" aria-label="Add medication">
+  <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+</button>
+
+<nav>
+  <a class="nav-item" href="DashBoard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span>Dashboard</span></a>
+  <a class="nav-item active" href="Med.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/></svg><span>Meds</span></a>
+  <a class="nav-item" href="History.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 8 12 12 14 14"/></svg><span>History</span></a>
+  <a class="nav-item" href="Profile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span></a>
+</nav>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Add Medication</div>
+    <div class="field-group"><label class="field-label">Medication Name</label><input class="field-input" type="text" placeholder="e.g. Metformin 500mg" id="inputName"/></div>
+    <div class="field-group"><label class="field-label">Purpose / Notes</label><input class="field-input" type="text" placeholder="e.g. Blood sugar management" id="inputPurpose"/></div>
+    <div class="field-row">
+      <div class="field-group" style="margin-bottom:0"><label class="field-label">Dosage</label><input class="field-input" type="text" placeholder="e.g. 1 tablet" id="inputDosage"/></div>
+      <div class="field-group" style="margin-bottom:0"><label class="field-label">Frequency</label><select class="field-input" id="inputFreq"><option>Daily</option><option>Weekly</option><option>Evening</option><option>As needed</option></select></div>
+    </div>
+    <div class="field-group" style="margin-top:14px;"><label class="field-label">Timing</label><input class="field-input" type="text" placeholder="e.g. With breakfast, Before sleep" id="inputTiming"/></div>
+    <button class="btn-submit" id="submitBtn">Add to Regimen</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

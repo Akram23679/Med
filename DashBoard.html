@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The Sanctuary — Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="header-brand">
+    <div class="avatar">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKREDyZGqzPn5jAXYtclR1QOWvEbdb4szhQzLvS8DwDsi6J9MrhPing6KY2IyX8pXevsM6U7rtG8OlmApSHExwLLWs4LUDnkI2AkXs-hZWEQlIFu45bhw5fdMBDaIBZLBMTwnFbH5_ppHlO4eQb9TV-0Ybgu4hcnPS0RiYI0Clb4ioVVUHtS-kZaLIocQu714T-ZdfIXpk92jldsccA9BCuknvWFMX99MItQ8JDzuwH72AlWPaJyGyhKPN5oBONZjt_LuzdapwwWuj" alt="Profile"/>
+    </div>
+    <span class="brand-name">The Sanctuary</span>
+  </div>
+  <button class="notif-btn" aria-label="Notifications">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+    </svg>
+  </button>
+</header>
+
+<main>
+  <section class="welcome">
+    <h1 class="welcome-greeting">Good <em>morning.</em></h1>
+    <p class="welcome-sub">You have 4 medications scheduled for today.</p>
+  </section>
+
+  <div class="dashboard-grid">
+
+    <div class="card adherence-card">
+      <p class="card-eyebrow">Daily Adherence</p>
+      <div class="ring-wrap">
+        <svg viewBox="0 0 180 180">
+          <defs>
+            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#004547"/>
+              <stop offset="100%" style="stop-color:#8ad3d4"/>
+            </linearGradient>
+          </defs>
+          <circle class="ring-bg" cx="90" cy="90" r="80"/>
+          <circle class="ring-prog" cx="90" cy="90" r="80" id="ringCircle"/>
+        </svg>
+        <div class="ring-center">
+          <span class="ring-pct" id="ringPct">0%</span>
+          <span class="ring-label">Completed</span>
+        </div>
+      </div>
+      <p class="adherence-note">You're doing great! Keep up the consistency to reach your goals.</p>
+    </div>
+
+    <div class="card schedule-card">
+      <div class="schedule-header">
+        <h2 class="schedule-title">Today's Schedule</h2>
+        <span class="schedule-date">Oct 24, 2023</span>
+      </div>
+      <ul class="timeline">
+        <li class="timeline-item">
+          <div class="tl-dot done"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></div>
+          <div class="tl-row past">
+            <div class="tl-info">
+              <span class="tl-time">08:00 AM</span>
+              <span class="tl-name">Aspirin 100mg</span>
+              <span class="tl-desc">Cardiovascular health · 1 tablet</span>
+            </div>
+            <span class="badge badge-taken">Taken</span>
+          </div>
+        </li>
+        <li class="timeline-item">
+          <div class="tl-dot now"></div>
+          <div class="tl-row active">
+            <div class="tl-info">
+              <span class="tl-time">10:00 AM <span class="now-badge">Now</span></span>
+              <span class="tl-name">Vitamin D</span>
+              <span class="tl-desc">Bone support · 1000 IU · 1 capsule</span>
+            </div>
+            <button class="btn-take" id="markTakenBtn">Mark Taken</button>
+          </div>
+        </li>
+        <li class="timeline-item">
+          <div class="tl-dot later"></div>
+          <div class="tl-row future">
+            <div class="tl-info">
+              <span class="tl-time">02:00 PM</span>
+              <span class="tl-name">Metformin</span>
+              <span class="tl-desc">Blood sugar · 500mg · 1 tablet</span>
+            </div>
+            <svg class="icon-schedule" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+        </li>
+        <li class="timeline-item">
+          <div class="tl-dot later"></div>
+          <div class="tl-row future">
+            <div class="tl-info">
+              <span class="tl-time">08:00 PM</span>
+              <span class="tl-name">Magnesium</span>
+              <span class="tl-desc">Muscle relaxation · 200mg · 2 capsules</span>
+            </div>
+            <svg class="icon-schedule" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="col-full insights-section">
+      <h2 class="section-title">Health Insights</h2>
+      <div class="insights-grid">
+        <div class="insight-card">
+          <div class="insight-icon"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="insight-label">Weekly Streak</span>
+          <div class="streak-dots">
+            <div class="streak-dot filled"></div><div class="streak-dot filled"></div><div class="streak-dot filled"></div>
+            <div class="streak-dot filled"></div><div class="streak-dot filled"></div><div class="streak-dot"></div><div class="streak-dot"></div>
+          </div>
+          <span class="insight-text">You've hit your goals 5 days in a row.</span>
+        </div>
+        <div class="insight-card">
+          <div class="insight-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="insight-label">Stock Alert</span>
+          <span class="insight-text">Aspirin running low — only 3 days remaining.</span>
+          <a href="#" class="insight-link">Refill Now →</a>
+        </div>
+        <div class="insight-card photo-insight">
+          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMxbszYqlEq3n7pMCN1jKFM5-nGxOdaoCUaSGgvMmRyTKKqOBDC5kA2rdoVSEGjVD109vkJVA1Ia_BKqv57QURN_lmfnqY6lEPwQg64WqGBS416qaN1eNl-I9gimMej4irrZiiipST-T_chPklXVU0kSEczFebIJAm7e8IW0uFtvvvCweNWaDcT7znRHLayVGpz8RMGWNS81aQEonY52Y5EK8XL5G9ZNwdBugeKnRGasaJVuZ9Ospu5ckEq6rMwzxgFR-CKVAiH6rZ" alt="Medical report"/>
+          <div class="photo-overlay"><span>View Full Medical Report →</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<button class="fab" aria-label="Add dose">
+  <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+</button>
+
+<nav>
+  <a class="nav-item active" href="DashBoard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span>Dashboard</span></a>
+  <a class="nav-item" href="Med.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/></svg><span>Meds</span></a>
+  <a class="nav-item" href="History.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 8 12 12 14 14"/></svg><span>History</span></a>
+  <a class="nav-item" href="Profile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span></a>
+</nav>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

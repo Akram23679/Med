@@ -1,0 +1,258 @@
+/* app.js — The Sanctuary */
+
+// ── DASHBOARD ──────────────────────────────────
+function initDashboard() {
+  const ringCircle = document.getElementById('ringCircle');
+  const ringPct    = document.getElementById('ringPct');
+  if (!ringCircle) return;
+
+  const TARGET = 75;
+  const circumference = 2 * Math.PI * 80;
+  ringCircle.style.strokeDashoffset = circumference;
+  ringPct.textContent = '0%';
+
+  let start = null;
+  const duration = 1400;
+  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+  function animate(ts) {
+    if (!start) start = ts;
+    const progress = Math.min((ts - start) / duration, 1);
+    const eased = easeOut(progress);
+    ringCircle.style.strokeDashoffset = circumference - (eased * TARGET / 100) * circumference;
+    ringPct.textContent = Math.round(eased * TARGET) + '%';
+    if (progress < 1) requestAnimationFrame(animate);
+  }
+  requestAnimationFrame(animate);
+
+  const btn = document.getElementById('markTakenBtn');
+  const toast = document.getElementById('toast');
+  if (!btn) return;
+  let taken = false;
+  btn.addEventListener('click', function () {
+    if (taken) return;
+    taken = true;
+    btn.textContent = 'Taken ✓';
+    btn.style.background = 'var(--teal-500)';
+    btn.style.opacity = '0.7';
+    btn.style.cursor = 'default';
+    showToast(toast, '✓ Vitamin D marked as taken!');
+    const row = btn.closest('.tl-row');
+    row.classList.replace('active', 'past');
+    const dot = btn.closest('.timeline-item').querySelector('.tl-dot');
+    dot.classList.replace('now', 'done');
+    dot.innerHTML = `<svg viewBox="0 0 10 10" width="8" height="8" fill="none" stroke="white" stroke-width="2.5"><polyline points="1.5,5 4,7.5 8.5,2"/></svg>`;
+    dot.style.boxShadow = '';
+    const nowBadge = row.querySelector('.now-badge');
+    if (nowBadge) nowBadge.remove();
+  });
+}
+
+// ── MEDS ───────────────────────────────────────
+function initMeds() {
+  const overlay = document.getElementById('modalOverlay');
+  const fab     = document.getElementById('fabBtn');
+  const toast   = document.getElementById('toast');
+  if (!overlay) return;
+
+  fab.addEventListener('click', () => overlay.classList.add('open'));
+  overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('open'); });
+
+  document.getElementById('submitBtn').addEventListener('click', () => {
+    const name    = document.getElementById('inputName').value.trim();
+    const purpose = document.getElementById('inputPurpose').value.trim();
+    const dosage  = document.getElementById('inputDosage').value.trim();
+    const freq    = document.getElementById('inputFreq').value;
+    const timing  = document.getElementById('inputTiming').value.trim();
+    if (!name) { document.getElementById('inputName').focus(); return; }
+
+    const grid = document.getElementById('medGrid');
+    const card = document.createElement('div');
+    card.className = 'med-card';
+    card.style.animation = 'fadeUp 0.4s ease both';
+    card.innerHTML = `
+      <div class="card-top">
+        <div class="med-icon-wrap">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="var(--teal-600)" stroke-width="1.7">
+            <path d="M10.5 20H4a2 2 0 0 1-2-2V5c0-1.1.9-2 2-2h3.93a2 2 0 0 1 1.66.9l.82 1.2a2 2 0 0 0 1.66.9H20a2 2 0 0 1 2 2v3"/>
+            <circle cx="18" cy="18" r="3"/><path d="m22 22-1.5-1.5"/>
+          </svg>
+        </div>
+        <span class="freq-badge freq-${freq.toLowerCase().replace(' ','-')}" style="background:rgba(0,69,71,0.08);color:var(--teal-700);">${freq.toUpperCase()}</span>
+      </div>
+      <div>
+        <div class="med-name">${name}</div>
+        <div class="med-purpose">${purpose || 'No notes added'}</div>
+        <div class="card-meta">
+          ${dosage ? `<div class="meta-item"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="var(--on-surface-dim)" stroke-width="1.8" width="13" height="13"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>${dosage}</div>` : ''}
+          ${timing ? `<div class="meta-item"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="var(--on-surface-dim)" stroke-width="1.8" width="13" height="13"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${timing}</div>` : ''}
+        </div>
+      </div>`;
+    grid.insertBefore(card, grid.querySelector('.wide'));
+    const count = grid.querySelectorAll('.med-card:not(.wide)').length + 1;
+    document.getElementById('medCount').textContent = count + ' items tracked';
+    ['inputName','inputPurpose','inputDosage','inputTiming'].forEach(id => document.getElementById(id).value = '');
+    overlay.classList.remove('open');
+    showToast(toast, '✓ Medication added to your regimen!');
+  });
+}
+
+// ── HISTORY ────────────────────────────────────
+function initHistory() {
+  if (!document.getElementById('calStrip')) return;
+
+  const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const DAYS   = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+  const logData = {
+    18: [
+      { name: 'Ashwagandha Extract', meta: '8:00 AM · 500mg Capsule',  status: 'taken',  icon: 'leaf' },
+      { name: 'Magnesium Glycinate', meta: '1:30 PM · 200mg Tablet',   status: 'taken',  icon: 'drop' },
+      { name: 'Omega-3 Complex',     meta: '7:00 PM · 1000mg Softgel', status: 'missed', icon: 'fish' },
+    ],
+    19: [
+      { name: 'Ashwagandha Extract', meta: '8:15 AM · 500mg Capsule',  status: 'taken', icon: 'leaf' },
+      { name: 'Magnesium Glycinate', meta: '1:45 PM · 200mg Tablet',   status: 'taken', icon: 'drop' },
+      { name: 'Omega-3 Complex',     meta: '7:00 PM · 1000mg Softgel', status: 'taken', icon: 'fish' },
+    ],
+    20: [
+      { name: 'Ashwagandha Extract', meta: '8:00 AM · 500mg Capsule',  status: 'taken',  icon: 'leaf' },
+      { name: 'Magnesium Glycinate', meta: '1:30 PM · 200mg Tablet',   status: 'missed', icon: 'drop' },
+      { name: 'Omega-3 Complex',     meta: '7:00 PM · 1000mg Softgel', status: 'missed', icon: 'fish' },
+    ],
+    21: [
+      { name: 'Ashwagandha Extract', meta: '8:00 AM · 500mg Capsule',  status: 'taken',  icon: 'leaf' },
+      { name: 'Magnesium Glycinate', meta: '1:30 PM · 200mg Tablet',   status: 'taken',  icon: 'drop' },
+      { name: 'Omega-3 Complex',     meta: '7:00 PM · 1000mg Softgel', status: 'missed', icon: 'fish' },
+    ],
+  };
+
+  const dotDays    = new Set([18,19,20,21]);
+  const missedDays = new Set([18,20,21]);
+
+  const icons = {
+    leaf: `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13c0-3.87 3.13-7 7-7 3.31 0 6 2.58 6.32 5.83C20.57 11.17 22 8.79 22 6c0 0-4.68 0-7 3-1.02 1.35-1.5 2.93-1 4z"/><path d="M4.93 19.07A9 9 0 0 1 13 11l2 2"/></svg>`,
+    drop: `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>`,
+    fish: `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 12C6.5 12 3 9 2 6c3 1 5.5 2.5 5.5 2.5"/><path d="M6.5 12C6.5 12 3 15 2 18c3-1 5.5-2.5 5.5-2.5"/><path d="M6.5 12h11"/><ellipse cx="20" cy="12" rx="2" ry="3"/></svg>`,
+  };
+  const checkIcon = `<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+  const crossIcon = `<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+
+  let currentYear = 2023, currentMonth = 8, selectedDay = 21, activeFilter = 'all';
+
+  function buildCalendar() {
+    const strip = document.getElementById('calStrip');
+    document.getElementById('monthLabel').textContent = `${MONTHS[currentMonth]} ${currentYear}`;
+    const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+    const todayDay = 21;
+    strip.innerHTML = '';
+    for (let d = 1; d <= daysInMonth; d++) {
+      const dow = DAYS[new Date(currentYear, currentMonth, d).getDay()];
+      const el  = document.createElement('div');
+      el.className = 'cal-day' +
+        (d === todayDay    ? ' today'    : '') +
+        (d === selectedDay ? ' selected' : '') +
+        (d > todayDay      ? ' future'   : '');
+      el.innerHTML = `
+        <span class="cal-dow">${dow}</span>
+        <span class="cal-num">${d}</span>
+        ${dotDays.has(d) && d <= todayDay
+          ? `<div class="cal-pip${missedDays.has(d) ? ' missed' : ''}"></div>`
+          : `<div class="cal-pip-empty"></div>`}`;
+      el.addEventListener('click', () => { selectedDay = d; buildCalendar(); renderLogs(); });
+      strip.appendChild(el);
+    }
+    const sel = strip.querySelector('.selected');
+    if (sel) sel.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  }
+
+  function renderLogs() {
+    const list    = document.getElementById('logList');
+    const entries = logData[selectedDay] || [];
+    const filtered = activeFilter === 'all' ? entries : entries.filter(e => e.status === activeFilter);
+    list.innerHTML = '';
+    if (!filtered.length) {
+      list.innerHTML = `<div style="text-align:center;padding:40px 20px;color:var(--on-surface-dim);font-size:0.85rem;">No ${activeFilter === 'all' ? '' : activeFilter + ' '}logs for this day.</div>`;
+      return;
+    }
+    filtered.forEach((entry, i) => {
+      const el = document.createElement('div');
+      el.className = 'log-item';
+      el.style.animationDelay = `${i * 0.06}s`;
+      el.innerHTML = `
+        <div class="log-icon ${entry.status}">${icons[entry.icon] || icons.leaf}</div>
+        <div class="log-info">
+          <div class="log-name">${entry.name}</div>
+          <div class="log-meta">${entry.meta}</div>
+        </div>
+        <div class="log-status ${entry.status}">
+          ${entry.status === 'taken' ? checkIcon : crossIcon}
+          ${entry.status.charAt(0).toUpperCase() + entry.status.slice(1)}
+        </div>`;
+      list.appendChild(el);
+    });
+  }
+
+  document.getElementById('prevMonth').addEventListener('click', () => {
+    currentMonth--; if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+    selectedDay = 1; buildCalendar(); renderLogs();
+  });
+  document.getElementById('nextMonth').addEventListener('click', () => {
+    currentMonth++; if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+    selectedDay = 1; buildCalendar(); renderLogs();
+  });
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      activeFilter = tab.dataset.filter;
+      renderLogs();
+    });
+  });
+
+  buildCalendar();
+  renderLogs();
+}
+
+// ── PROFILE ────────────────────────────────────
+function initProfile() {
+  const editModal = document.getElementById('editModal');
+  if (!editModal) return;
+
+  const toast = document.getElementById('toast');
+
+  function openEdit()  { editModal.classList.add('open'); }
+  function closeEdit() { editModal.classList.remove('open'); }
+
+  document.getElementById('editProfileRow').addEventListener('click', openEdit);
+  document.getElementById('editAvatarBtn').addEventListener('click', openEdit);
+  editModal.addEventListener('click', e => { if (e.target === editModal) closeEdit(); });
+
+  document.getElementById('saveBtn').addEventListener('click', () => {
+    const name  = document.getElementById('inputName').value.trim();
+    const email = document.getElementById('inputEmail').value.trim();
+    if (name)  document.getElementById('displayName').textContent  = name;
+    if (email) document.getElementById('displayEmail').textContent = email;
+    closeEdit();
+    showToast(toast, '✓ Profile updated!');
+  });
+
+  document.getElementById('signoutBtn').addEventListener('click', () => {
+    showToast(toast, 'Signing out…');
+  });
+}
+
+// ── SHARED TOAST ───────────────────────────────
+function showToast(el, msg) {
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 3000);
+}
+
+// ── INIT ───────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  initDashboard();
+  initMeds();
+  initHistory();
+  initProfile();
+});
